@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <title>Portofolio Rizki</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="Portofolio Muhammad Rizki Maulana, mahasiswa Teknik Informatika. Lihat proyek, skill, dan kontak.">
+  <meta name="theme-color" content="#050b1a">
+  <meta property="og:title" content="Portofolio Rizki">
+  <meta property="og:description" content="Lihat proyek dan skill saya">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="img/me.webp">
+  <meta name="claude:viewport-fit-sides" content="cover">
+  <link rel="icon" href="img/me.webp">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&family=Orbitron:wght@500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="extras.css">
+</head>
+<body>
+
+<div id="loader" aria-label="Memuat">
+  <div class="ld-glow"></div>
+  <div class="ld-center">
+    <svg class="ld-logo" viewBox="0 0 100 124" aria-hidden="true">
+      <defs><linearGradient id="ldg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" style="stop-color:var(--ac-hi)"/>
+        <stop offset="1" style="stop-color:var(--ac)"/></linearGradient></defs>
+        <ellipse class="ring" cx="50" cy="14" rx="38" ry="7" pathLength="1"/>
+        <ellipse class="lens" cx="50" cy="14" rx="26" ry="2.6"/>
+        <path class="fill" fill-rule="evenodd" d="M24 112V36Q24 30 30 30H58C78 30 82 42 82 54C82 66 76 74 66 77L86 112H64L46 80H42V112ZM42 46V64H58C64 64 66 60 66 55C66 50 64 46 58 46Z"/>
+        <path class="line" pathLength="1" d="M24 112V36Q24 30 30 30H58C78 30 82 42 82 54C82 66 76 74 66 77L86 112H64L46 80H42V112Z"/>
+        <path class="line" pathLength="1" d="M42 46V64H58C64 64 66 60 66 55C66 50 64 46 58 46Z"/>
+    </svg>
+    <h1 class="ld-name" aria-label="Rizki"><span>RIZKI</span></h1>
+    <p class="ld-sub">MAHASISWA TEKNIK INFORMATIKA</p>
+  </div>
+</div>
+
+<canvas id="stars"></canvas>
+<div class="glow"></div>
+
+<nav aria-label="Navigasi utama">
+  <div class="pill" id="pill">
+    <div class="mascot" id="mascot" aria-hidden="true"><div class="face"></div><div class="eye l"></div><div class="eye r"></div><div class="tip"></div></div>
+    <div class="slider" id="slider"></div>
+    <a href="#home" data-s="home" class="on">Home</a>
+    <a href="#about" data-s="about">About</a>
+    <a href="#portfolio" data-s="portfolio">Portfolio</a>
+    <a href="#contact" data-s="contact">Contact</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section id="home" class="hero">
+    <div class="l">
+      <h1 class="hi"><span class="s">Hi, I'm</span><span class="n" data-bind="name"></span></h1>
+      <a class="btn fill" href="cv.pdf" target="_blank" rel="noopener" id="resume"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>View Resume</a>
+    </div>
+    <div class="photo" id="photo">
+      <div class="frame">
+        <img class="base" src="img/me.webp" alt="Foto profil" width="800" height="1168" decoding="async">
+        <img class="alt" id="alt" src="img/joker.webp" alt="" aria-hidden="true" width="800" height="1168" decoding="async">
+      </div>
+    </div>
+    <div class="r">
+      <p class="intro" data-bind="intro"></p>
+      <a class="btn line" href="#portfolio" data-goto="projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>View Projects</a>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2 class="sec-title">Tentang <span>Saya</span></h2>
+    <div class="about-grid">
+      <div class="col"><h3>Pendidikan</h3><div id="edu" class="col"></div></div>
+      <div class="col"><h3>Organisasi &amp; Pengalaman</h3><div id="exp" class="col"></div></div>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="dash" id="dash">
+      <div class="dash-top"><span id="dGreet">Good morning 👋</span><button class="dash-toggle" id="dashMode" type="button" aria-label="Ganti mode terang/gelap">☾</button></div>
+      <div class="dash-grid">
+        <div class="dash-score"><small>Skill Score</small><b><span id="dScore">0</span>%</b>
+          <div class="dash-mini"><div><b data-n="p">0</b><small>Projects</small></div><div><b data-n="t">0</b><small>Tech</small></div><div><b data-n="c">0</b><small>Sertifikat</small></div></div>
+        </div>
+        <div class="dash-orb" aria-hidden="true"></div>
+        <div class="dash-chart" id="dChart" aria-label="Grafik skill"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="portfolio">
+    <h2 class="sec-title">Portofolio</h2>
+    <div class="card tabs" role="tablist" id="tabs">
+      <button class="tab" role="tab" id="t-projects" aria-controls="p-projects" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>Projects</button>
+      <button class="tab" role="tab" id="t-certs" aria-controls="p-certs" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></svg>Certificates</button>
+      <button class="tab" role="tab" id="t-awards" aria-controls="p-awards" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>Awards</button>
+      <button class="tab" role="tab" id="t-tech" aria-controls="p-tech" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="6" r="3"/><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/></svg>Tech Stack</button>
+    </div>
+    <div role="tabpanel" id="p-projects" class="grid"></div>
+    <div role="tabpanel" id="p-certs" class="grid" hidden></div>
+    <div role="tabpanel" id="p-awards" class="grid" hidden></div>
+    <div role="tabpanel" id="p-tech" class="stack" hidden></div>
+  </section>
+
+  <section id="contact">
+    <h2 class="sec-title">Hubungi <span>Saya</span></h2>
+    <div class="contact">
+      <div>
+        <form class="card box" id="msgForm" novalidate>
+          <h3>Hubungi</h3>
+          <p class="lead">Ada yang mau didiskusikan? Langsung kirim pesan aja ya..!</p>
+          <div class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><input type="text" id="mName" placeholder="Nama Anda" aria-label="Nama Anda" autocomplete="name"></div>
+          <div class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><input type="email" id="mMail" placeholder="Email Anda" aria-label="Email Anda" autocomplete="email"></div>
+          <div class="field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><textarea id="mText" placeholder="Pesan Anda" aria-label="Pesan Anda"></textarea></div>
+          <p class="hint" id="mHint" role="status"></p>
+          <button class="btn fill send" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4zM22 2 11 13"/></svg>Kirim Pesan</button>
+          <hr>
+          <h3 style="font-size:16px;letter-spacing:.1em;color:var(--ink)">FIND ME</h3>
+          <div class="find" id="find" style="margin-top:14px"></div>
+        </form>
+      </div>
+      <form class="card box" id="comForm" novalidate>
+        <div class="com-head"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg></div><h3>Komentar <span id="cCount">(0)</span></h3></div>
+        <label class="l" for="cName">Nama</label>
+        <input type="text" id="cName" placeholder="Masukkan nama kamu" maxlength="40">
+        <label class="l" for="cText">Komentar</label>
+        <textarea id="cText" placeholder="Tulis komentar kamu di sini..." maxlength="300"></textarea>
+        <label class="l">Foto Profil <small>(opsional)</small></label>
+        <label class="upload" for="cPhoto"><span id="cPhotoLbl">Choose Profile Photo</span><small>Max file size: 5MB</small><input type="file" id="cPhoto" accept="image/*"></label>
+        <p class="hint" id="cHint" role="status"></p>
+        <button class="btn fill send" type="submit" style="margin-top:6px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4zM22 2 11 13"/></svg>Kirim Komentar</button>
+        <div class="comments" id="comments"></div>
+      </form>
+    </div>
+  </section>
+</main>
+<footer>© <span id="yr"></span> <span data-bind="name"></span>. Dibuat dengan HTML, CSS, dan JavaScript.</footer>
+<div id="xhair" aria-hidden="true"><i class="ring"></i><i class="h"></i><i class="v"></i><i class="dot"></i></div>
+<div id="toast" role="status"></div>
+
+<script src="script.js"></script>
+<script src="extras.js"></script>
+
+</body>
+</html>
